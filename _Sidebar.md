@@ -4,7 +4,7 @@ Raspi-config
 
 [iptables nfttables](https://github.com/steneor/raspi-myconfig/wiki/iptables-nftables)
 
-[Obtenir un certificat SSL](http://./ObteniruncertificatSSL.md)
+[Obtenir un certificat SSL](https:./ObteniruncertificatSSL.md)
 
 
 
