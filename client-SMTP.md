@@ -1,4 +1,4 @@
-###### client SMTP
+# client SMTP
 
 ```
 apt install msmtp msmtp-mta
@@ -35,7 +35,7 @@ lrwxrwxrwx 1 root root 12 nov.  28  2016 /usr/sbin/sendmail -> ../bin/msmtp
 
 
 
-Ressources:
+## Ressources:
 
 https://quick-tutoriel.com/installer-un-client-smtp-sous-linux/
 
