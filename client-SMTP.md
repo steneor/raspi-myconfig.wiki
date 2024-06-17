@@ -1,14 +1,17 @@
 # client SMTP
 
+**installez les paquets**
+
 ```
-apt install msmtp msmtp-mta mailutils
+apt install msmtp msmtp-mta bsd-mailx
 ```
 
-installer le paquet mailutils ou bien bsd-mailx à tester
+**configuration**
 
 ```
 nano /etc/msmtprc
 # Exemple pour free.   L'utilisation du port 25 est une liaison non sécurisée nécessitant d'installer aussi bsd-mailx
+free1 non testé
 account        free1
 tls            off
 auth           off
@@ -16,18 +19,24 @@ port           25
 host           smtp.free.fr
 from           Me1@free.fr
 user           You@free.fr
-password       Celui définit dans la messagerie free pour Me1
+password       Celui définit dans la messagerie free pour You
 
 account free2
-auth           off
+auth           on
+tls            on
+tls_starttls   on
+auto_from      off
+add_missing_from_header on
 port           587
+#port           465
 host           smtp.free.fr
-from           Me2@free.fr
+from           root@domaine.com
 user           You@free.fr
-password       Celui définit dans la messagerie free pour Me2
+password       Celui définit dans la messagerie free pour You
+
 
 # Définir le compte par défaut free1 ou free2
-account default : free1
+account default : free2
 ```
 
 **Vérifiez que sendmail est lié à msmtp** 

@@ -18,6 +18,10 @@ cp /usr/share/logwatch/default.conf/logwatch.conf /etc/logwatch/conf/logwatch.co
 nano /etc/logwatch/conf/logwatch.conf
 ```
 
+```
+mkdir /var/cache/logwatch
+```
+
 ## Ressources:
 
 https://webdevpro.net/installation-et-parametrage-logwatch/#section3
