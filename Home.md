@@ -1,5 +1,39 @@
-Welcome to the raspi-myconfig wiki avec une modif!
+# SOMMAIRE
 
-![chart](https://github.com/steneor/raspi-myconfig/wiki/images/chart.png)
+## Menu sécurité
 
-## Voila encore une modif
+- Add utilisateur
+- Del utilisateur
+- permit root login
+- root password
+- Install logwatch
+- install fail2ban
+- Update de raspi-myconfig
+
+## Menu logiciel
+
+- update upgrade
+- install git
+- install samba
+- install mariadb-server apache php phpmyadmin
+- install wiringpi
+- install smtp mailutils mpack
+- install webmin
+- install figlet ASCII Art usage: figlet -f big texte
+
+## Menu Network
+
+- IP fixe eth0
+- IP fixe wlan0
+- IP V6 désactivation
+- IPTABLE NFTABLES   Autorise SAMBA uniquement à partir du reseau local
+- install dnsutils
+- install vsftpd
+
+## Menu divers
+
+-  numlocks au démarrage
+
+## Mount freebox
+
+## A propos
