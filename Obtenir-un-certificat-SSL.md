@@ -1,6 +1,6 @@
 ## Obtenir un certificat SSL (Let' Encrypt)
 
-1) Installation du client Cerbote
+1) Installation du client Cerbot
 
    ```
    apt -y install certbot

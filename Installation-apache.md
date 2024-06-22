@@ -6,3 +6,5 @@ https://linuxcapable.com/how-to-install-apache-on-debian-linux/#Step-1-Understan
 
 https://www.server-world.info/en/note?os=Debian_12&p=httpd&f=1
 
+https://pimylifeup.com/raspberry-pi-apache/
+
