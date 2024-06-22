@@ -1,1 +1,1 @@
-### Futur pied de page à modifier
+### Retour au [sommaire](./Home)

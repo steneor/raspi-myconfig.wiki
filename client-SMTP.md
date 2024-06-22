@@ -49,9 +49,8 @@ lrwxrwxrwx 1 root root 12 nov.  28  2016 /usr/sbin/sendmail -> ../bin/msmtp
 **Test** 
 
 ```
-`echo 'message test' | msmtp phil@free.fr`
-`echo 'message test' | mail -s "aggregator" phil@free.fr`
-`echo 'message test' | sendmail phil@free.fr`
+echo 'message test' | mail -s "sujet" phil@free.fr
+echo -e "Subject: Test Mail\r\n\r\nThis is a test mail" |msmtp --debug --from=user@domaine.com -t destinataire@free.fr
 ```
 
 
