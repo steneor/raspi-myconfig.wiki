@@ -10,3 +10,7 @@ deluser --remove-home pi
 
 ## Ressources:
 
+https://manpages.ubuntu.com/manpages/trusty/fr/man8/deluser.8.html
+
+
+

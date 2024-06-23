@@ -14,3 +14,7 @@ adduser USER_NAME
 
 ## Ressources:
 
+https://www.golinuxcloud.com/adduser-command-in-linux/
+
+https://manpages.ubuntu.com/manpages/trusty/fr/man8/deluser.8.html
+
