@@ -1,5 +1,7 @@
 # client SMTP
 
+Le client ssmtp est obsolète , il faut préférer msmtp.
+
 **installez les paquets**
 
 ```
@@ -66,6 +68,8 @@ https://doc.ubuntu-fr.org/msmtp
 https://doc.ubuntu-fr.org/tutoriel/comment_envoyer_un_mail_par_smtp_en_ligne_de_commande
 
 https://www.yakati.com/art/envoyer-des-mails-depuis-un-serveur-avec-msmtp.html
+
+http://www.linuxcertif.com/man/1/mail/
 
 
 
