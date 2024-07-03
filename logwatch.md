@@ -16,6 +16,9 @@ cp /usr/share/logwatch/default.conf/logwatch.conf /etc/logwatch/conf/logwatch.co
 
 ```
 nano /etc/logwatch/conf/logwatch.conf
+#rajouter par raspi_myconfig
+Output = mail
+MailFrom = root@domaine.com
 ```
 
 ```
