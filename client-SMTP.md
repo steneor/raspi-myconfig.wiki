@@ -39,6 +39,14 @@ password       Celui définit dans la messagerie free pour You
 
 # Définir le compte par défaut free1 ou free2
 account default : free2
+
+# Map local users to mail addresses
+aliases /etc/aliases
+```
+
+```
+nano /etc/aliases
+root:machin@free.fr
 ```
 
 **Vérifiez que sendmail est lié à msmtp** 
@@ -53,6 +61,7 @@ lrwxrwxrwx 1 root root 12 nov.  28  2016 /usr/sbin/sendmail -> ../bin/msmtp
 ```
 echo 'message test' | mail -s "sujet" phil@free.fr
 echo -e "Subject: Test Mail\r\n\r\nThis is a test mail" |msmtp --debug --from=user@domaine.com -t destinataire@free.fr
+echo "Testing msmtp from ${HOSTNAME} with mail command" | mail -s "hi root" root
 ```
 
 
