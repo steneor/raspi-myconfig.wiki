@@ -2,7 +2,7 @@
 
 ## Menu sécurité
 
-- Add utilisateur [add-user.md](add_user)
+- Add utilisateur [add-user.md](add-user)
 - Del utilisateur [del-user.md](del-user)
 - permit root login
 - root password
