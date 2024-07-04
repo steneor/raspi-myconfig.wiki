@@ -2,11 +2,11 @@
 
 ## Menu sécurité
 
-- Add utilisateur
-- Del utilisateur
+- Add utilisateur [add-user.md](add_user)
+- Del utilisateur [del-user.md](del-user)
 - permit root login
 - root password
-- Install logwatch
+- Install logwatch [logwatch.md](logwatch)
 - install fail2ban
 - Update de raspi-myconfig
 
@@ -15,9 +15,9 @@
 - update upgrade
 - install git [installation-git.md](installation-git)
 - install samba
-- install mariadb-server apache php phpmyadmin
+- install [mariadb](installation-mariadb) [apache](installation-apache) [php](installation-php) [phpmyadmin](installation-phpmyadmin) 
 - install wiringpi
-- install smtp mailutils mpack
+- install [msmtp msmtp-mta bsd-mailx](client-SMTP)
 - install webmin
 - install figlet ASCII Art usage: figlet -f big texte
 
@@ -26,7 +26,7 @@
 - IP fixe eth0
 - IP fixe wlan0
 - IP V6 désactivation
-- IPTABLE NFTABLES   Autorise SAMBA uniquement à partir du reseau local
+- IPTABLE [NFTABLES](iptables-nftables)   Autorise SAMBA uniquement à partir du réseau local
 - install dnsutils
 - install vsftpd
 
