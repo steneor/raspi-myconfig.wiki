@@ -2,44 +2,45 @@
 
 ## Installation
 
-root@PI4:~ # cat install_php-fpm/install_php-fpm.sh
+```
+root@PI4:~ # cat install_php-fpm/install_php-fpm.sh`
 
-#installation de phpx.x-fpm
-#dabord desactivation du module php en cours dans apache2
-#par exemple
+`#installation de phpx.x-fpm`
+`#dabord desactivation du module php en cours dans apache2`
+`#par exemple`
 
-#a2dismod php5.6
-#systemctl restart apache2
+`#a2dismod php5.6`
+`#systemctl restart apache2`
 
-#php ne fonctionne plus
-
-
-
-#Installation du module libapache2-mod-fcgid
-apt install libapache2-mod-fcgid
-
-#Installation de php5.6-fpm php7.4-fpm php8.3-fpm
-apt install php5.6-fpm
-apt install php7.4-fpm
-apt install php8.3-fpm
+`#php ne fonctionne plus`
 
 
-#Activation du module Apache
-a2enmod actions fcgid setenvif proxy_fcgi
+
+`#Installation du module libapache2-mod-fcgid`
+`apt install libapache2-mod-fcgid`
+
+`#Installation de php5.6-fpm php7.4-fpm php8.3-fpm`
+`apt install php5.6-fpm`
+`apt install php7.4-fpm`
+`apt install php8.3-fpm`
+
+`#Activation du module Apache`
+`a2enmod actions fcgid setenvif proxy_fcgi`
 
 
-#redemmarer le serveur apache
-systemctl restart apache2
+`#redemmarer le serveur apache`
+`systemctl restart apache2`
 
-#ensuite activer la config php5.6-fpm php7.4-fpm php8.3-fpm
-a2enconf php5.6-fpm
-a2enconf php7.4-fpm
-a2enconf php8.3-fpm
+`#ensuite activer la config php5.6-fpm php7.4-fpm php8.3-fpm`
+`a2enconf php5.6-fpm`
+`a2enconf php7.4-fpm`
+`a2enconf php8.3-fpm`
 
-#redemmarer le serveur apache
-systemctl restart apache2
+`#redemmarer le serveur apache`
+`systemctl restart apache2`
 
 
+```
 
 
 
