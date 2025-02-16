@@ -2,6 +2,47 @@
 
 ## Installation
 
+root@PI4:~ # cat install_php-fpm/install_php-fpm.sh
+
+#installation de phpx.x-fpm
+#dabord desactivation du module php en cours dans apache2
+#par exemple
+
+#a2dismod php5.6
+#systemctl restart apache2
+
+#php ne fonctionne plus
+
+
+
+#Installation du module libapache2-mod-fcgid
+apt install libapache2-mod-fcgid
+
+#Installation de php5.6-fpm php7.4-fpm php8.3-fpm
+apt install php5.6-fpm
+apt install php7.4-fpm
+apt install php8.3-fpm
+
+
+#Activation du module Apache
+a2enmod actions fcgid setenvif proxy_fcgi
+
+
+#redemmarer le serveur apache
+systemctl restart apache2
+
+#ensuite activer la config php5.6-fpm php7.4-fpm php8.3-fpm
+a2enconf php5.6-fpm
+a2enconf php7.4-fpm
+a2enconf php8.3-fpm
+
+#redemmarer le serveur apache
+systemctl restart apache2
+
+
+
+
+
 ```
 Pour installer plusieurs versions de PHP-FPM sur un serveur Raspbian (basé sur Debian), voici les étapes à suivre :
 Étapes
@@ -17,8 +58,8 @@ Avant de commencer, assurez-vous que votre système est à jour :
 Le dépôt PPA d'Ondrej propose plusieurs versions de PHP. Utilisez les commandes suivantes pour l'ajouter et mettre à jour les listes de paquets :
 
 > sudo apt install -y software-properties-common
-> sudo add-apt-repository
-> ppa:ondrej/php sudo apt update
+> sudo add-apt-repository ppa:ondrej/php
+> sudo apt update
 
     Note : Si vous rencontrez des problèmes en ajoutant le PPA sur Raspbian, vous pouvez utiliser le dépôt officiel de Debian pour PHP. Le PPA d'Ondrej peut parfois ne pas être compatible avec toutes les versions de Raspbian.
 
@@ -27,8 +68,8 @@ Le dépôt PPA d'Ondrej propose plusieurs versions de PHP. Utilisez les commande
 Vous pouvez installer plusieurs versions de PHP-FPM indépendamment. Par exemple :
 
 > sudo apt install php7.4-fpm
-> sudo apt install php8.0-fpm sudo apt
-> install php8.1-fpm
+> sudo apt install php8.0-fpm
+> sudo apt install php8.1-fpm
 
 Chaque version de PHP-FPM sera installée comme un service distinct (php7.4-fpm, php8.0-fpm, etc.).
 
@@ -65,8 +106,8 @@ Sauvegardez et fermez l’éditeur, puis redémarrez Nginx pour appliquer la con
 Pour Apache, vous pouvez utiliser les modules PHP ou spécifier un pool PHP-FPM par version. Utilisez les commandes suivantes pour activer le module PHP souhaité :
 
 > sudo a2dismod php7.4
-> sudo a2enmod php8.0 sudo systemctl restart
-> apache2
+> sudo a2enmod php8.0
+> sudo systemctl restart apache2
 
 **5. Vérifiez les installations**
 

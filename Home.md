@@ -15,7 +15,10 @@
 - update upgrade
 - install git [installation-git.md](installation-git)
 - install samba
-- install [mariadb](installation-mariadb) [apache](installation-apache) [php](installation-php) [phpmyadmin](installation-phpmyadmin) 
+- install [mariadb](installation-mariadb)
+- install [apache](installation-apache) 
+- install [phpmyadmin](installation-phpmyadmin)
+- install [php-fpm](installation-php-fpm)
 - install [wiringpi](installation-wiringpi)
 - install [msmtp msmtp-mta bsd-mailx](client-SMTP)
 - install webmin
