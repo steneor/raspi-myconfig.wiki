@@ -1,6 +1,23 @@
+
+
 # installation php-fpm
 
 ## Installation
+
+Pour installer plusieurs versions de **PHP-FPM** sur **Debian 12 Bookworm**, voici les étapes à suivre :
+
+### 1. **Ajouter le dépôt Sury (Recommandé)**
+
+Le dépôt Sury fournit plusieurs versions de PHP maintenues à jour.
+
+```
+sudo apt update && sudo apt install -y lsb-release ca-certificates apt-transport-https software-properties-common
+sudo wget -O /usr/share/keyrings/deb.sury.org-php.gpg https://packages.sury.org/php/apt.gpg
+echo "deb [signed-by=/usr/share/keyrings/deb.sury.org-php.gpg] https://packages.sury.org/php $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/php.list
+sudo apt update
+```
+
+
 
 ```
 root@PI4:~ # cat install_php-fpm/install_php-fpm.sh`
@@ -24,6 +41,8 @@ apt install php5.6-fpm
 apt install php7.4-fpm
 apt install php8.3-fpm
 
+apt install -y php5.6 php5.6-fpm php5.6-cli php7.4 php7.4-fpm php7.4-cli php8.4 php8.4-fpm php8.4-cli
+
 #Activation du module Apache
 a2enmod actions fcgid setenvif proxy_fcgi
 
@@ -39,6 +58,82 @@ a2enconf php8.3-fpm
 #redemmarer le serveur apache
 systemctl restart apache2
 
+```
+
+List et choix des versions de php disponible pour la ligne de commande.
+
+```
+update-alternatives --config php
+Il existe 5 choix pour l'alternative php (qui fournit /usr/bin/php).
+
+  Sélection   Chemin           Priorité  État
+------------------------------------------------------------
+* 0            /usr/bin/php8.4   84        mode automatique
+  1            /usr/bin/php5.6   56        mode manuel
+  2            /usr/bin/php7.4   74        mode manuel
+  3            /usr/bin/php8.2   82        mode manuel
+  4            /usr/bin/php8.3   83        mode manuel
+  5            /usr/bin/php8.4   84        mode manuel
+
+Appuyez sur <enter> pour conserver le choix actuel [*], ou tapez le numéro de sélection :
+```
+
+Pour connaitre la version de php en cours en CLI
+
+```
+php -v
+```
+
+
+
+```
+nano
+<VirtualHost *:80>
+        # The ServerName directive sets the request scheme, hostname and port that
+        # the server uses to identify itself. This is used when creating
+        # redirection URLs. In the context of virtual hosts, the ServerName
+        # specifies what hostname must appear in the request's Host: header to
+        # match this virtual host. For the default virtual host (this file) this
+        # value is not decisive as it is used as a last resort host regardless.
+        # However, you must set it for any further virtual host explicitly.
+        #ServerName www.example.com
+
+        ServerAdmin webmaster@localhost
+        DocumentRoot /var/www/html
+
+        # Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
+        # error, crit, alert, emerg.
+        # It is also possible to configure the loglevel for particular
+        # modules, e.g.
+        #LogLevel info ssl:warn
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+        <Directory /var/www/html/>
+            Require all granted
+            AllowOverride All
+            # AllowOverride All = pour mode rewrite et autoriser les fichiers .htacces
+            ## Options Indexes FollowSymLinks
+            ## Options Indexes FollowSymLinks pour afficher Index of ...
+        </Directory>
+
+        <FilesMatch \.php$>
+              # For Apache version 2.4.10 and above, use SetHandler to run PHP as a fastCGI process server
+#             SetHandler "proxy:unix:/run/php/php5.6-fpm.sock|fcgi://localhost"
+#             SetHandler "proxy:unix:/run/php/php7.4-fpm.sock|fcgi://localhost"
+             SetHandler "proxy:unix:/run/php/php8.4-fpm.sock|fcgi://localhost"
+        </FilesMatch>
+
+
+
+        # For most configuration files from conf-available/, which are
+        # enabled or disabled at a global level, it is possible to
+        # include a line for only one particular virtual host. For example the
+        # following line enables the CGI configuration for this host only
+        # after it has been globally disabled with "a2disconf".
+        #Include conf-available/serve-cgi-bin.conf
+</VirtualHost>
 ```
 
 
@@ -137,4 +232,8 @@ Avec cette configuration, chaque version de PHP-FPM fonctionnera en parallèle, 
 ## Configuration
 
 ## Ressources:
+
+https://think.unblog.ch/en/multiple-php-fpm-versions-with-apache-on-debian-12/
+
+
 

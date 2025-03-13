@@ -19,6 +19,7 @@ nano /etc/logwatch/conf/logwatch.conf
 #rajouter par raspi_myconfig
 Output = mail
 MailFrom = root@domaine.com
+Detail = Low    # Low ou Med ou High ou valeur de 0 à 10
 ```
 
 ```

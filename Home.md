@@ -23,6 +23,9 @@
 - install [msmtp msmtp-mta bsd-mailx](client-SMTP)
 - install webmin
 - install figlet ASCII Art usage: figlet -f big texte
+- install sshpasss
+- install lftp
+- 
 
 ## Menu Network
 
