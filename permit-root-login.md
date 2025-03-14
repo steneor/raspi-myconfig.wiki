@@ -9,13 +9,21 @@
 ## Configuration:
 
 Editer le fichier /etc/ssh/sshd_config puis vérifier que:
-	PermitRootLogin yes. (authentification par mot de passe)
-	-ou- -et-
-	PubkeyAuthentication yes (authentification également par clé)
-	PermitRootLogin without-password. (authentification uniquement par clé)
+
+​	PermitRootLogin yes. (authentification par mot de passe)
+
+​	-ou- -et-
+
+​	PubkeyAuthentication yes (authentification également par clé)
+
+​	PermitRootLogin without-password. (authentification uniquement par clé)
+
+
 
 Changer le port d'écoute:
+
 PORT 57117
+
 puis relancer le service: systemctl restart sshd
 
 ## Ressources:
