@@ -4,7 +4,7 @@
 
 - Add utilisateur [add-user.md](add-user)
 - Del utilisateur [del-user.md](del-user)
-- permit root login
+- permit root login [Permit root login.md](permit-root-login)
 - root password
 - Install logwatch [logwatch.md](logwatch)
 - install fail2ban
