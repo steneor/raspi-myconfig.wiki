@@ -3,7 +3,7 @@
 ## Installation
 
 ```shell
-apt install phpmyadmisn
+apt install phpmyadmin
 ```
 
 ## Configuration

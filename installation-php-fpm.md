@@ -20,32 +20,24 @@ sudo apt update
 
 
 ```
-root@PI4:~ # cat install_php-fpm/install_php-fpm.sh`
-
-#installation de phpx.x-fpm
+# installation de phpx.x-fpm
 #dabord desactivation du module php en cours dans apache2
 #par exemple
 
 #a2dismod php5.6
 #systemctl restart apache2
-
 #php ne fonctionne plus
-
-
 
 #Installation du module libapache2-mod-fcgid
 apt install libapache2-mod-fcgid
 
-#Installation de php5.6-fpm php7.4-fpm php8.3-fpm
-apt install php5.6-fpm
-apt install php7.4-fpm
-apt install php8.3-fpm
-
-apt install -y php5.6 php5.6-fpm php5.6-cli php7.4 php7.4-fpm php7.4-cli php8.4 php8.4-fpm php8.4-cli
+#Installation de php5.6-fpm php7.4-fpm php8.2-fpm
+apt install php5.6 php5.6-fpm php5.6-{cli,mysql,imap,intl,apcu,cgi,bz2,zip,mbstring,gd,curl,xml,common,opcache,imagick} -y
+apt install php7.4 php7.4-fpm php7.4-{cli,mysql,imap,intl,apcu,cgi,bz2,zip,mbstring,gd,curl,xml,common,opcache,imagick} -y
+apt install php8.2 php8.2-fpm php8.2-{cli,mysql,imap,intl,apcu,cgi,bz2,zip,mbstring,gd,curl,xml,common,opcache,imagick} -y
 
 #Activation du module Apache
 a2enmod actions fcgid setenvif proxy_fcgi
-
 
 #redemmarer le serveur apache
 systemctl restart apache2
@@ -53,11 +45,15 @@ systemctl restart apache2
 #ensuite activer la config php5.6-fpm php7.4-fpm php8.3-fpm
 a2enconf php5.6-fpm
 a2enconf php7.4-fpm
-a2enconf php8.3-fpm
+a2enconf php8.2-fpm
 
 #redemmarer le serveur apache
 systemctl restart apache2
 
+#demarrage des services
+systemctl start php5.6-fpm
+systemctl start php7.4-fpm
+systemctl start php8.2-fpm
 ```
 
 List et choix des versions de php disponible pour la ligne de commande.
