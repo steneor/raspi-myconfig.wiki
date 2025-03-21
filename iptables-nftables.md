@@ -45,7 +45,7 @@ table ip filter {
                 ip saddr 192.168.0.0/24 tcp dport 445 counter packets 0 bytes 0 accept comment "accept samba local network"
                 ip saddr 192.168.0.0/24 tcp dport 3306 counter packets 0 bytes 0 accept comment "accept mysql local network"
                 udp dport 137 counter packets 0 bytes 0 drop comment "drop samba"
-                udp dport 138 counter packets 0 bytes 0 drop comment" drop samba"
+                udp dport 138 counter packets 0 bytes 0 drop comment "drop samba"
                 tcp dport 139 counter packets 0 bytes 0 drop comment "drop samba"
                 tcp dport 445 counter packets 0 bytes 0 drop comment "drop samba"
                 tcp dport 3306 counter packets 0 bytes 0 drop comment "drop mysql"
