@@ -53,6 +53,26 @@ GRANT ALL PRIVILEGES ON *.* TO 'ernesto'@'192.168.0.%' REQUIRE NONE WITH GRANT O
 GRANT ALL PRIVILEGES ON `domotique`.* TO 'ernesto'@'192.168.0.%' WITH GRANT OPTION;
 ```
 
+## Transférer une base de données (domotique) d’un serveur d'origine A vers un nouveau serveur B
+
+1- Sur le serveur A, exportez la base de données avec mysqldump :
+
+`mysqldump -u root -ppassword --databases domotique > /tmp/domotique.sql`
+
+2- Sur le serveur B, transférez le fichier vers le serveur de destination B avec rsync
+
+`rsync -rtuvpog -e 'ssh -p port' root@192.168.0.41:/tmp/domotique.sql /tmp`
+
+3- Sur le serveur B, importez la base
+
+`mysql -uroot -ppassword < /tmp/domotique.sql`
+
+## Supprimer une base de donnée
+
+`mysql -uroot -ppassword`
+
+`drop database domotique;`
+
 
 
 ## Ressources:
