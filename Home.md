@@ -39,6 +39,7 @@
 ## Menu divers
 
 -  numlocks au démarrage
+-  Install [i2c](installation-i2c)
 
 ## Mount freebox
 

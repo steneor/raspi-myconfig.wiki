@@ -10,9 +10,18 @@ apt install mariadb-server mariadb-client libmariadb.dev
 apt install php-mysql
 ```
 
+Pour pouvoir joindre le serveur mysql depuis d'autres IP éditer le fichier:
+
+`nano /etc/mysql/mariadb.conf.d/50-server.cnf`
+
+`#bind-address            = 127.0.0.1`
+`bind-address            = 192.168.0.41`
+
+
+
 ## Configuration
 
-**Fin de personnalisation de linstallation de mariadb-client**
+**Fin de personnalisation de l'installation de mariadb-client**
 
 dans une console executer: mysql_secure_installation
 puis saisir un mot de passe pour root, garder les autres options par défaut.
@@ -77,3 +86,4 @@ GRANT ALL PRIVILEGES ON `domotique`.* TO 'ernesto'@'192.168.0.%' WITH GRANT OPTI
 
 ## Ressources:
 
+[Comment autoriser les connexions distantes dans MySQL﻿ ou MariaDB ?](https://www.it-connect.fr/activer-les-connexions-a-distance-mysql/)
