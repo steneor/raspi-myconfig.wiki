@@ -40,7 +40,7 @@
 
 -  numlocks au démarrage
 -  Install [i2c](installation-i2c)
--  [Notice relais On Off et disques USB sur Raspberry Pi 5](Relais.On.Off.et.disques.USB.sur.Raspberry.Pi5.md)
+-  [Notice relais On Off et disques USB sur Raspberry Pi 5](Relais.On.Off.et.disques.USB.sur.Raspberry.Pi5)
 
 ## Mount freebox
 
